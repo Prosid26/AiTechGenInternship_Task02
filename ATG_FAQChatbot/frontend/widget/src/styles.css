@@ -1,0 +1,697 @@
+:host {
+  --citefaq-primary: #2563eb;
+  --citefaq-primary-hover: #1d4ed8;
+  --citefaq-primary-light: #dbeafe;
+  --citefaq-bg: #ffffff;
+  --citefaq-bg-secondary: #f8fafc;
+  --citefaq-surface: #ffffff;
+  --citefaq-border: #e2e8f0;
+  --citefaq-text: #1e293b;
+  --citefaq-text-secondary: #64748b;
+  --citefaq-text-muted: #94a3b8;
+  --citefaq-success: #10b981;
+  --citefaq-error: #ef4444;
+  --citefaq-warning: #f59e0b;
+  --citefaq-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --citefaq-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --citefaq-radius: 12px;
+  --citefaq-radius-sm: 8px;
+  --citefaq-transition: 150ms ease;
+  --citefaq-font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --citefaq-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --citefaq-z-index: 2147483647;
+
+  font-family: var(--citefaq-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--citefaq-text);
+  background: var(--citefaq-bg);
+  display: block;
+  position: relative;
+  z-index: var(--citefaq-z-index);
+  contain: layout style paint;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+a {
+  color: var(--citefaq-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.citefaq-widget {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--citefaq-radius);
+  box-shadow: var(--citefaq-shadow-lg);
+  border: 1px solid var(--citefaq-border);
+  background: var(--citefaq-surface);
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.citefaq-widget--closed {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  border-radius: 9999px;
+  box-shadow: var(--citefaq-shadow);
+  padding: 0;
+}
+
+.citefaq-widget__launcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--citefaq-primary);
+  color: white;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--citefaq-transition), transform var(--citefaq-transition), box-shadow var(--citefaq-transition);
+  min-width: 160px;
+}
+
+.citefaq-widget__launcher:hover {
+  background: var(--citefaq-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--citefaq-shadow);
+}
+
+.citefaq-widget__launcher:focus-visible {
+  outline: 2px solid var(--citefaq-primary);
+  outline-offset: 2px;
+}
+
+.citefaq-widget__launcher-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.citefaq-widget__launcher-text {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.citefaq-widget__launcher-badge {
+  background: var(--citefaq-error);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  min-width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.citefaq-widget__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 500px;
+  width: 100%;
+}
+
+.citefaq-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--citefaq-border);
+  background: var(--citefaq-bg-secondary);
+  flex-shrink: 0;
+}
+
+.citefaq-widget__header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.citefaq-widget__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--citefaq-primary-light);
+  color: var(--citefaq-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.citefaq-widget__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.citefaq-widget__title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--citefaq-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.citefaq-widget__status {
+  font-size: 12px;
+  color: var(--citefaq-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.citefaq-widget__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--citefaq-text-muted);
+  transition: background-color var(--citefaq-transition);
+}
+
+.citefaq-widget__status-dot--online {
+  background: var(--citefaq-success);
+}
+
+.citefaq-widget__status-dot--connecting {
+  background: var(--citefaq-warning);
+  animation: citefaq-pulse 1.5s ease-in-out infinite;
+}
+
+.citefaq-widget__status-dot--error {
+  background: var(--citefaq-error);
+}
+
+@keyframes citefaq-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.citefaq-widget__close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--citefaq-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--citefaq-text-secondary);
+  transition: background-color var(--citefaq-transition), color var(--citefaq-transition);
+  flex-shrink: 0;
+}
+
+.citefaq-widget__close:hover {
+  background: var(--citefaq-border);
+  color: var(--citefaq-text);
+}
+
+.citefaq-widget__close:focus-visible {
+  outline: 2px solid var(--citefaq-primary);
+  outline-offset: 2px;
+}
+
+.citefaq-widget__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.citefaq-widget__message {
+  display: flex;
+  gap: 8px;
+  max-width: 85%;
+  animation: citefaq-slide-in 200ms ease-out;
+}
+
+@keyframes citefaq-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.citefaq-widget__message--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.citefaq-widget__message--assistant {
+  align-self: flex-start;
+}
+
+.citefaq-widget__message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.citefaq-widget__message--user .citefaq-widget__message-avatar {
+  background: var(--citefaq-primary);
+  color: white;
+}
+
+.citefaq-widget__message--assistant .citefaq-widget__message-avatar {
+  background: var(--citefaq-primary-light);
+  color: var(--citefaq-primary);
+}
+
+.citefaq-widget__message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.citefaq-widget__message-bubble {
+  padding: 10px 14px;
+  border-radius: var(--citefaq-radius);
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.citefaq-widget__message--user .citefaq-widget__message-bubble {
+  background: var(--citefaq-primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.citefaq-widget__message--assistant .citefaq-widget__message-bubble {
+  background: var(--citefaq-bg-secondary);
+  color: var(--citefaq-text);
+  border-bottom-left-radius: 4px;
+}
+
+.citefaq-widget__message-time {
+  font-size: 11px;
+  color: var(--citefaq-text-muted);
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.citefaq-widget__message--user .citefaq-widget__message-time {
+  justify-content: flex-end;
+}
+
+.citefaq-widget__citations {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  padding-left: 40px;
+}
+
+.citefaq-widget__citation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--citefaq-bg-secondary);
+  border: 1px solid var(--citefaq-border);
+  border-radius: var(--citefaq-radius-sm);
+  font-size: 12px;
+  transition: border-color var(--citefaq-transition), box-shadow var(--citefaq-transition);
+}
+
+.citefaq-widget__citation:hover {
+  border-color: var(--citefaq-primary);
+  box-shadow: var(--citefaq-shadow);
+}
+
+.citefaq-widget__citation-number {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--citefaq-primary);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.citefaq-widget__citation-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.citefaq-widget__citation-title {
+  font-weight: 600;
+  color: var(--citefaq-text);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.citefaq-widget__citation-snippet {
+  color: var(--citefaq-text-secondary);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.citefaq-widget__citation-confidence {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--citefaq-text-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.citefaq-widget__confidence-bar {
+  width: 40px;
+  height: 4px;
+  background: var(--citefaq-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.citefaq-widget__confidence-fill {
+  height: 100%;
+  background: var(--citefaq-success);
+  border-radius: 2px;
+  transition: width 300ms ease;
+}
+
+.citefaq-widget__typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--citefaq-bg-secondary);
+  border-radius: var(--citefaq-radius);
+  border-bottom-left-radius: 4px;
+  max-width: 85%;
+  align-self: flex-start;
+  animation: citefaq-slide-in 200ms ease-out;
+}
+
+.citefaq-widget__typing-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.citefaq-widget__typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--citefaq-text-muted);
+  animation: citefaq-typing 1.4s ease-in-out infinite;
+}
+
+.citefaq-widget__typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.citefaq-widget__typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes citefaq-typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.citefaq-widget__typing-text {
+  font-size: 12px;
+  color: var(--citefaq-text-secondary);
+}
+
+.citefaq-widget__input-area {
+  padding: 12px 16px;
+  border-top: 1px solid var(--citefaq-border);
+  background: var(--citefaq-bg-secondary);
+  flex-shrink: 0;
+}
+
+.citefaq-widget__input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: var(--citefaq-surface);
+  border: 1px solid var(--citefaq-border);
+  border-radius: var(--citefaq-radius);
+  padding: 8px 12px;
+  transition: border-color var(--citefaq-transition), box-shadow var(--citefaq-transition);
+}
+
+.citefaq-widget__input-wrapper:focus-within {
+  border-color: var(--citefaq-primary);
+  box-shadow: 0 0 0 3px var(--citefaq-primary-light);
+}
+
+.citefaq-widget__input {
+  flex: 1;
+  min-height: 20px;
+  max-height: 120px;
+  resize: none;
+  line-height: 1.5;
+  color: var(--citefaq-text);
+  padding: 0;
+  width: 100%;
+}
+
+.citefaq-widget__input::placeholder {
+  color: var(--citefaq-text-muted);
+}
+
+.citefaq-widget__send {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--citefaq-radius-sm);
+  background: var(--citefaq-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--citefaq-transition), transform var(--citefaq-transition);
+}
+
+.citefaq-widget__send:hover:not(:disabled) {
+  background: var(--citefaq-primary-hover);
+  transform: scale(1.05);
+}
+
+.citefaq-widget__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.citefaq-widget__send:focus-visible {
+  outline: 2px solid var(--citefaq-primary);
+  outline-offset: 2px;
+}
+
+.citefaq-widget__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--citefaq-text-secondary);
+  gap: 12px;
+}
+
+.citefaq-widget__empty-icon {
+  width: 64px;
+  height: 64px;
+  color: var(--citefaq-text-muted);
+  opacity: 0.5;
+}
+
+.citefaq-widget__empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--citefaq-text);
+}
+
+.citefaq-widget__empty-text {
+  font-size: 13px;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.citefaq-widget__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--citefaq-radius-sm);
+  color: var(--citefaq-error);
+  font-size: 13px;
+  margin: 0 16px 12px;
+  animation: citefaq-slide-in 200ms ease-out;
+}
+
+.citefaq-widget__error-button {
+  margin-left: auto;
+  padding: 4px 10px;
+  background: var(--citefaq-error);
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: opacity var(--citefaq-transition);
+}
+
+.citefaq-widget__error-button:hover {
+  opacity: 0.9;
+}
+
+.citefaq-widget__footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--citefaq-border);
+  background: var(--citefaq-bg-secondary);
+  flex-shrink: 0;
+}
+
+.citefaq-widget__powered-by {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--citefaq-text-muted);
+}
+
+.citefaq-widget__powered-by-link {
+  font-weight: 500;
+  color: var(--citefaq-text-secondary);
+  transition: color var(--citefaq-transition);
+}
+
+.citefaq-widget__powered-by-link:hover {
+  color: var(--citefaq-primary);
+}
+
+@media (max-width: 480px) {
+  .citefaq-widget {
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .citefaq-widget--closed .citefaq-widget__launcher {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .citefaq-widget__launcher-text {
+    display: none;
+  }
+
+  .citefaq-widget__message {
+    max-width: 90%;
+  }
+
+  .citefaq-widget__citations {
+    padding-left: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  :host {
+    --citefaq-border: #000;
+    --citefaq-text-secondary: #333;
+  }
+
+  .citefaq-widget__input-wrapper:focus-within {
+    box-shadow: 0 0 0 3px #000;
+  }
+}

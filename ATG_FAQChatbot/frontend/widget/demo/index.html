@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiteFAQ Widget Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #f8fafc;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .demo-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #64748b;
+      font-size: 1.125rem;
+      margin-bottom: 40px;
+    }
+
+    .demo-section {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e2e8f0;
+    }
+
+    .demo-section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-section h2::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: #2563eb;
+      border-radius: 2px;
+    }
+
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    .code-block .comment { color: #64748b; }
+    .code-block .string { color: #a5f3fc; }
+    .code-block .keyword { color: #c084fc; }
+    .code-block .attr { color: #fde047; }
+    .code-block .tag { color: #f87171; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .feature-card {
+      padding: 20px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: #2563eb;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .config-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.875rem;
+    }
+
+    .config-table th,
+    .config-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .config-table th {
+      font-weight: 600;
+      color: #334155;
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .config-table td {
+      color: #475569;
+    }
+
+    .config-table code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.8125rem;
+    }
+
+    .config-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .demo-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      color: #92400e;
+      font-size: 0.875rem;
+      margin-bottom: 24px;
+    }
+
+    .demo-note::before {
+      content: '⚠';
+      font-size: 1rem;
+    }
+
+    .theme-demo {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .theme-card {
+      flex: 1;
+      min-width: 200px;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: white;
+    }
+
+    .theme-card.dark {
+      background: #1e293b;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+
+    .theme-card.dark .theme-preview {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .theme-card h4 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+    }
+
+    .theme-card.dark h4 {
+      color: #94a3b8;
+    }
+
+    .theme-preview {
+      width: 100%;
+      aspect-ratio: 3/5;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .theme-preview-header {
+      height: 60px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .theme-card.dark .theme-preview-header {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .theme-preview-messages {
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .theme-preview-bubble {
+      max-width: 70%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .theme-preview-bubble.user {
+      align-self: flex-end;
+      background: #2563eb;
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .theme-preview-bubble.assistant {
+      align-self: flex-start;
+      background: #f1f5f9;
+      color: #1e293b;
+      border-bottom-left-radius: 4px;
+    }
+
+    .theme-card.dark .theme-preview-bubble.assistant {
+      background: #334155;
+      color: #e2e8f0;
+    }
+
+    .theme-preview-input {
+      height: 50px;
+      background: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .theme-card.dark .theme-preview-input {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 16px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .demo-section {
+        padding: 24px 20px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <h1>CiteFAQ Widget Demo</h1>
+    <p class="subtitle">Zero-dependency Shadow DOM embeddable chat widget with citations</p>
+
+    <div class="demo-note">
+      <strong>Note:</strong> This demo uses a local build. For production, host <code>citefaq-widget.js</code> on your backend and reference it via <code>&lt;script src="https://your-domain.com/widget/citefaq-widget.js" data-widget-key="cfq_pub_..."&gt;&lt;/script&gt;</code>
+    </div>
+
+    <section class="demo-section">
+      <h2>Quick Start</h2>
+      <p style="margin-bottom: 16px; color: #475569;">Add the widget to any page with a single script tag:</p>
+      <div class="code-block"><span class="comment">&lt;!-- Using local build --&gt;</span>
+<span class="tag">&lt;script </span><span class="attr">src</span><span class="tag">=</span><span class="string">"../dist/citefaq-widget.js"</span> <span class="attr">data-widget-key</span><span class="tag">=</span><span class="string">"cfq_pub_default_workspace"</span><span class="tag">&gt;&lt;/script&gt;</span>
+
+<span class="comment">&lt;!-- Or from your backend --&gt;</span>
+<span class="tag">&lt;script </span><span class="attr">src</span><span class="tag">=</span><span class="string">"https://api.yourdomain.com/widget/citefaq-widget.js"</span> <span class="attr">data-widget-key</span><span class="tag">=</span><span class="string">"cfq_pub_default_workspace"</span><span class="tag">&gt;&lt;/script&gt;</span></div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Configuration Options</h2>
+      <p style="margin-bottom: 16px; color: #475569;">Customize the widget via data attributes:</p>
+      <table class="config-table">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>data-widget-key</code></td>
+            <td>string</td>
+            <td><strong>Required</strong></td>
+            <td>Public widget key from CiteFAQ dashboard</td>
+          </tr>
+          <tr>
+            <td><code>data-api-url</code></td>
+            <td>string</td>
+            <td>Script origin</td>
+            <td>Backend API base URL (auto-detected from script src)</td>
+          </tr>
+          <tr>
+            <td><code>data-title</code></td>
+            <td>string</td>
+            <td>"CiteFAQ Assistant"</td>
+            <td>Widget header title</td>
+          </tr>
+          <tr>
+            <td><code>data-subtitle</code></td>
+            <td>string</td>
+            <td>"Ask me anything"</td>
+            <td>Widget header subtitle</td>
+          </tr>
+          <tr>
+            <td><code>data-placeholder</code></td>
+            <td>string</td>
+            <td>"Type your question..."</td>
+            <td>Input placeholder text</td>
+          </tr>
+          <tr>
+            <td><code>data-launcher-text</code></td>
+            <td>string</td>
+            <td>"Chat with us"</td>
+            <td>Text on the launcher button</td>
+          </tr>
+          <tr>
+            <td><code>data-primary-color</code></td>
+            <td>hex color</td>
+            <td>"#2563eb"</td>
+            <td>Primary theme color (CSS custom property)</td>
+          </tr>
+          <tr>
+            <td><code>data-position</code></td>
+            <td>enum</td>
+            <td>"bottom-right"</td>
+            <td>Position: bottom-right, bottom-left, top-right, top-left</td>
+          </tr>
+          <tr>
+            <td><code>data-auto-open</code></td>
+            <td>boolean</td>
+            <td>"false"</td>
+            <td>Open widget automatically on load</td>
+          </tr>
+          <tr>
+            <td><code>data-show-powered-by</code></td>
+            <td>boolean</td>
+            <td>"true"</td>
+            <td>Show "Powered by CiteFAQ" footer</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="demo-section">
+      <h2>Full Configuration Example</h2>
+      <div class="code-block"><span class="tag">&lt;script </span><span class="attr">src</span><span class="tag">=</span><span class="string">"https://api.yourdomain.com/widget/citefaq-widget.js"</span>
+        <span class="attr">data-widget-key</span><span class="tag">=</span><span class="string">"cfq_pub_abc123"</span>
+        <span class="attr">data-title</span><span class="tag">=</span><span class="string">"Support Assistant"</span>
+        <span class="attr">data-subtitle</span><span class="tag">=</span><span class="string">"How can I help?"</span>
+        <span class="attr">data-placeholder</span><span class="tag">=</span><span class="string">"Ask about billing, features..."</span>
+        <span class="attr">data-launcher-text</span><span class="tag">=</span><span class="string">"Get Help"</span>
+        <span class="attr">data-primary-color</span><span class="tag">=</span><span class="string">"#059669"</span>
+        <span class="attr">data-position</span><span class="tag">=</span><span class="string">"bottom-left"</span>
+        <span class="attr">data-auto-open</span><span class="tag">=</span><span class="string">"false"</span>
+        <span class="attr">data-show-powered-by</span><span class="tag">=</span><span class="string">"true"</span><span class="tag">&gt;&lt;/script&gt;</span></div>
+    </section>
+
+    <section class="demo-section">
+      <h2>JavaScript API</h2>
+      <p style="margin-bottom: 16px; color: #475569;">Control the widget programmatically after initialization:</p>
+      <div class="code-block"><span class="comment">// Access the widget instance</span>
+<span class="keyword">const</span> widget = window.CiteFAQWidget;
+
+<span class="comment">// Open/close/toggle</span>
+widget.open();
+widget.close();
+widget.toggle();
+
+<span class="comment">// Send a message programmatically</span>
+widget.sendMessage(<span class="string">"What are your pricing plans?"</span>);
+
+<span class="comment">// Update configuration at runtime</span>
+widget.config({
+  primaryColor: <span class="string">"#7c3aed"</span>,
+  title: <span class="string">"New Title"</span>,
+  placeholder: <span class="string">"New placeholder..."</span>
+});
+
+<span class="comment">// Destroy the widget completely</span>
+widget.destroy();</div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Theming via CSS Custom Properties</h2>
+      <p style="margin-bottom: 16px; color: #475569;">Override CSS variables on the host page for full theming control:</p>
+      <div class="code-block"><span class="comment">/* Add to your global CSS */</span>
+<span class="keyword">:root</span> {
+  <span class="comment">/* Colors */</span>
+  <span class="attr">--citefaq-primary</span>: <span class="string">#059669</span>;
+  <span class="attr">--citefaq-primary-hover</span>: <span class="string">#047857</span>;
+  <span class="attr">--citefaq-bg</span>: <span class="string">#ffffff</span>;
+  <span class="attr">--citefaq-surface</span>: <span class="string">#ffffff</span>;
+  <span class="attr">--citefaq-border</span>: <span class="string">#d1d5db</span>;
+  <span class="attr">--citefaq-text</span>: <span class="string">#111827</span>;
+  <span class="attr">--citefaq-text-secondary</span>: <span class="string">#6b7280</span>;
+
+  <span class="comment">/* Spacing & sizing */</span>
+  <span class="attr">--citefaq-radius</span>: <span class="string">16px</span>;
+  <span class="attr">--citefaq-font-sans</span>: <span class="string">"Inter", system-ui, sans-serif</span>;
+
+  <span class="comment">/* Dark mode */</span>
+  <span class="attr">--citefaq-bg-dark</span>: <span class="string">#0f172a</span>;
+  <span class="attr">--citefaq-surface-dark</span>: <span class="string">#1e293b</span>;
+}
+
+<span class="comment">/* Auto dark mode support */</span>
+<span class="keyword">@media</span> <span class="string">(prefers-color-scheme: dark)</span> {
+  <span class="keyword">:root</span> {
+    <span class="attr">--citefaq-bg</span>: <span class="string">var(--citefaq-bg-dark)</span>;
+    <span class="attr">--citefaq-surface</span>: <span class="string">var(--citefaq-surface-dark)</span>;
+    <span class="attr">--citefaq-border</span>: <span class="string">#334155</span>;
+    <span class="attr">--citefaq-text</span>: <span class="string">#f1f5f9</span>;
+    <span class="attr">--citefaq-text-secondary</span>: <span class="string">#94a3b8</span>;
+  }
+}</div>
+
+      <div class="theme-demo">
+        <div class="theme-card">
+          <h4>Light Theme (Default)</h4>
+          <div class="theme-preview">
+            <div class="theme-preview-header"></div>
+            <div class="theme-preview-messages">
+              <div class="theme-preview-bubble user">Hello!</div>
+              <div class="theme-preview-bubble assistant">Hi there! How can I help you today?</div>
+              <div class="theme-preview-bubble user">What's your pricing?</div>
+              <div class="theme-preview-bubble assistant">We offer three plans: Free, Pro ($29/mo), and Enterprise. [1]</div>
+            </div>
+            <div class="theme-preview-input"></div>
+          </div>
+        </div>
+        <div class="theme-card dark">
+          <h4>Dark Theme (Auto)</h4>
+          <div class="theme-preview">
+            <div class="theme-preview-header"></div>
+            <div class="theme-preview-messages">
+              <div class="theme-preview-bubble user">Hello!</div>
+              <div class="theme-preview-bubble assistant">Hi there! How can I help you today?</div>
+              <div class="theme-preview-bubble user">What's your pricing?</div>
+              <div class="theme-preview-bubble assistant">We offer three plans: Free, Pro ($29/mo), and Enterprise. [1]</div>
+            </div>
+            <div class="theme-preview-input"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Features</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>🔒 Shadow DOM Isolation</h3>
+          <p>Complete CSS encapsulation prevents style conflicts with host page. No !important needed.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📦 Zero Dependencies</h3>
+          <p>Vanilla TypeScript compiled to ~15KB gzipped IIFE. No React, no runtime overhead.</p>
+        </div>
+        <div class="feature-card">
+          <h3>💬 Streaming & Typing</h3>
+          <p>Real-time typing indicator with animated dots. Messages appear with smooth animations.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📚 Citations Display</h3>
+          <p>Sources shown with titles, snippets, and confidence bars. Click to navigate to source.</p>
+        </div>
+        <div class="feature-card">
+          <h3>♿ Accessible (WCAG)</h3>
+          <p>ARIA labels, keyboard navigation, focus management, live regions, reduced motion support.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📱 Responsive Design</h3>
+          <p>Mobile-first with breakpoints at 480px. Full-screen on mobile, floating on desktop.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🔄 Auto-Reconnect</h3>
+          <p>Exponential backoff retry on network errors. Session persistence across reconnects.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🎨 Themeable</h3>
+          <p>CSS custom properties for all colors, spacing, fonts. Dark mode via prefers-color-scheme.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Browser Support</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Chrome 80+</h3>
+          <p>Full support including Shadow DOM v1</p>
+        </div>
+        <div class="feature-card">
+          <h3>Firefox 75+</h3>
+          <p>Full support</p>
+        </div>
+        <div class="feature-card">
+          <h3>Safari 14+</h3>
+          <p>Full support</p>
+        </div>
+        <div class="feature-card">
+          <h3>Edge 80+</h3>
+          <p>Full support</p>
+        </div>
+      </div>
+      <p style="margin-top: 16px; color: #64748b; font-size: 0.875rem;">Requires: <code>fetch</code>, <code>AbortController</code>, <code>Shadow DOM v1</code>, <code>CSS Custom Properties</code>, <code>IntersectionObserver</code> (polyfill available for older browsers).</p>
+    </section>
+
+    <section class="demo-section">
+      <h2>Live Demo</h2>
+      <p style="margin-bottom: 16px; color: #475569;">The widget below is initialized from the local build. Open it to test the UI (backend connection will fail in demo):</p>
+      <script src="../dist/citefaq-widget.js" data-widget-key="cfq_pub_default_workspace" data-title="Demo Assistant" data-subtitle="Try asking a question" data-primary-color="#2563eb" data-auto-open="false"></script>
+    </section>
+
+    <section class="demo-section">
+      <h2>Build Commands</h2>
+      <div class="code-block"><span class="comment"># Install dependencies</span>
+npm install
+
+<span class="comment"># Development server with HMR</span>
+npm run dev
+
+<span class="comment"># Production build (outputs to dist/)</span>
+npm run build
+
+<span class="comment"># Preview production build</span>
+npm run preview</div>
+    </section>
+  </div>
+</body>
+</html>

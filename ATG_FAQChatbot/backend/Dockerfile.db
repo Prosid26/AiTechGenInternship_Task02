@@ -1,0 +1,8 @@
+# Database initialization Dockerfile for Render
+FROM postgres:16-alpine
+
+# This is used by Render Blueprint for database initialization
+# The actual database is managed by Render's PostgreSQL service
+# This Dockerfile exists for blueprint compatibility
+
+COPY init-db.sql /docker-entrypoint-initdb.d/

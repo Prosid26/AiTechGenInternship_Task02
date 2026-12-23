@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CiteFAQ Widget Demo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .demo-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .demo-header {
+        text-align: center;
+        color: white;
+        margin-bottom: 40px;
+      }
+
+      .demo-header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .demo-header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .demo-content {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .demo-section {
+        margin-bottom: 32px;
+      }
+
+      .demo-section h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #E5E7EB;
+      }
+
+      .code-block {
+        background: #1F2937;
+        color: #E5E7EB;
+        padding: 20px;
+        border-radius: 8px;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-x: auto;
+        position: relative;
+      }
+
+      .code-block .comment { color: #6B7280; }
+      .code-block .attr { color: #93C5FD; }
+      .code-block .value { color: #FCD34D; }
+      .code-block .tag { color: #F87171; }
+
+      .copy-btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: #374151;
+        border: none;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .copy-btn:hover {
+        background: #4B5563;
+      }
+
+      .copy-btn.copied {
+        background: #10B981;
+      }
+
+      .widget-preview {
+        border: 2px dashed #D1D5DB;
+        border-radius: 12px;
+        padding: 40px;
+        text-align: center;
+        background: #F9FAFB;
+        position: relative;
+        min-height: 400px;
+      }
+
+      .widget-preview::before {
+        content: 'Widget will appear here (bottom-right)';
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #9CA3AF;
+        font-size: 14px;
+      }
+
+      .config-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .config-item {
+        background: #F3F4F6;
+        padding: 16px;
+        border-radius: 8px;
+      }
+
+      .config-label {
+        font-size: 12px;
+        color: #6B7280;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+
+      .config-value {
+        font-family: monospace;
+        font-size: 14px;
+        color: #111827;
+        word-break: break-all;
+      }
+
+      .attribute-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+      }
+
+      .attribute-table th,
+      .attribute-table td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #E5E7EB;
+      }
+
+      .attribute-table th {
+        background: #F9FAFB;
+        font-weight: 600;
+        color: #374151;
+        font-size: 14px;
+      }
+
+      .attribute-table td {
+        font-size: 14px;
+        color: #111827;
+      }
+
+      .attribute-table code {
+        background: #F3F4F6;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .badge-primary {
+        background: #DBEAFE;
+        color: #1D4ED8;
+      }
+
+      .badge-success {
+        background: #D1FAE5;
+        color: #065F46;
+      }
+
+      .footer-note {
+        margin-top: 32px;
+        padding: 20px;
+        background: #F0F9FF;
+        border: 1px solid #BAE6FD;
+        border-radius: 8px;
+        color: #0369A1;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-container">
+      <header class="demo-header">
+        <h1>CiteFAQ Widget Demo</h1>
+        <p>Embed an AI-powered FAQ chatbot on any website with a single script tag.</p>
+      </header>
+
+      <main class="demo-content">
+        <section class="demo-section">
+          <h2>Basic Embed Code</h2>
+          <p style="margin-bottom: 16px; color: #4B5563;">
+            Add this script to your HTML page. The widget will appear in the bottom-right corner.
+          </p>
+          <div class="code-block" style="position: relative;">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <span class="comment">&lt;!-- CiteFAQ Widget --&gt;</span><br>
+            <span class="tag">&lt;script </span>
+            <span class="attr">src</span>=<span class="value">"https://your-domain.com/widget/citefaq-widget.js"</span><br>
+            &nbsp;&nbsp;<span class="attr">data-widget-key</span>=<span class="value">"cfq_pub_default_workspace"</span><br>
+            &nbsp;&nbsp;<span class="attr">async</span>
+            <span class="tag">&gt;&lt;/script&gt;</span>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <h2>Configuration Attributes</h2>
+          <p style="margin-bottom: 16px; color: #4B5563;">
+            Customize the widget behavior with these data attributes:
+          </p>
+          <table class="attribute-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Required</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>data-widget-key</code></td>
+                <td><span class="badge badge-success">Yes</span></td>
+                <td>-</td>
+                <td>Public widget key from your workspace settings</td>
+              </tr>
+              <tr>
+                <td><code>data-api-url</code></td>
+                <td>No</td>
+                <td>Auto-detected</td>
+                <td>Backend API URL (e.g., https://api.example.com)</td>
+              </tr>
+              <tr>
+                <td><code>data-position</code></td>
+                <td>No</td>
+                <td>bottom-right</td>
+                <td>Widget position: <code>bottom-right</code> or <code>bottom-left</code></td>
+              </tr>
+              <tr>
+                <td><code>data-theme</code></td>
+                <td>No</td>
+                <td>auto</td>
+                <td>Theme: <code>light</code>, <code>dark</code>, or <code>auto</code> (system)</td>
+              </tr>
+              <tr>
+                <td><code>data-primary-color</code></td>
+                <td>No</td>
+                <td>#3B82F6</td>
+                <td>Primary brand color (hex format)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="demo-section">
+          <h2>Advanced Configuration</h2>
+          <p style="margin-bottom: 16px; color: #4B5563;">
+            Full example with all options:
+          </p>
+          <div class="code-block" style="position: relative;">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <span class="tag">&lt;script </span>
+            <span class="attr">src</span>=<span class="value">"https://your-domain.com/widget/citefaq-widget.js"</span><br>
+            &nbsp;&nbsp;<span class="attr">data-widget-key</span>=<span class="value">"cfq_pub_xxxxxxxxxxxx"</span><br>
+            &nbsp;&nbsp;<span class="attr">data-api-url</span>=<span class="value">"https://api.yourdomain.com"</span><br>
+            &nbsp;&nbsp;<span class="attr">data-position</span>=<span class="value">"bottom-left"</span><br>
+            &nbsp;&nbsp;<span class="attr">data-theme</span>=<span class="value">"dark"</span><br>
+            &nbsp;&nbsp;<span class="attr">data-primary-color</span>=<span class="value">"#8B5CF6"</span><br>
+            &nbsp;&nbsp;<span class="attr">async</span>
+            <span class="tag">&gt;&lt;/script&gt;</span>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <h2>Live Preview</h2>
+          <p style="margin-bottom: 16px; color: #4B5563;">
+            The widget below is fully functional (uses demo configuration):
+          </p>
+          <div class="widget-preview" id="widget-preview">
+            <!-- Widget will be injected here -->
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <h2>Programmatic Initialization</h2>
+          <p style="margin-bottom: 16px; color: #4B5563;">
+            You can also initialize the widget programmatically:
+          </p>
+          <div class="code-block" style="position: relative;">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <span class="comment">// Initialize after page load</span><br>
+            <span class="comment">// (script tag method is preferred)</span><br><br>
+            window<span class="comment">.</span>CiteFAQ<span class="comment">.</span>init(<span class="tag">{</span><br>
+            &nbsp;&nbsp;<span class="attr">widgetKey</span>: <span class="value">"cfq_pub_xxxxxxxxxxxx"</span>,<br>
+            &nbsp;&nbsp;<span class="attr">apiUrl</span>: <span class="value">"https://api.yourdomain.com"</span><br>
+            <span class="tag">}</span>);
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <h2>Widget Key Information</h2>
+          <div class="config-grid">
+            <div class="config-item">
+              <div class="config-label">Demo Widget Key</div>
+              <div class="config-value">cfq_pub_default_workspace</div>
+            </div>
+            <div class="config-item">
+              <div class="config-label">Workspace</div>
+              <div class="config-value">Default Workspace</div>
+            </div>
+            <div class="config-item">
+              <div class="config-label">Rate Limit</div>
+              <div class="config-value">60/min, 10,000/day</div>
+            </div>
+            <div class="config-item">
+              <div class="config-label">Allowed Origins</div>
+              <div class="config-value">* (all)</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer-note">
+          <strong>Note:</strong> This demo uses a public widget key. In production, create your own widget keys in the CiteFAQ dashboard under Settings → Widget Keys. Each key can be restricted to specific domains and rate limits.
+        </div>
+      </main>
+    </div>
+
+    <!-- CiteFAQ Widget Script -->
+    <script
+      src="../dist/citefaq-widget.js"
+      data-widget-key="cfq_pub_default_workspace"
+      data-api-url="http://localhost:8000"
+      async
+    ></script>
+
+    <script>
+      function copyCode(button) {
+        const codeBlock = button.closest('.code-block');
+        const text = codeBlock.innerText.replace('Copy', '').trim();
+
+        navigator.clipboard.writeText(text).then(() => {
+          button.textContent = 'Copied!';
+          button.classList.add('copied');
+          setTimeout(() => {
+            button.textContent = 'Copy';
+            button.classList.remove('copied');
+          }, 2000);
+        });
+      }
+
+      // Handle widget load for demo
+      window.addEventListener('load', () => {
+        console.log('CiteFAQ Widget Demo loaded');
+      });
+    </script>
+  </body>
+</html>
