@@ -3,7 +3,7 @@
  */
 import { useState, useCallback } from 'react';
 import { api } from '../services/api';
-import type { IngestionJob, IngestionResultResponse, IngestionReviewItem, IngestionReviewDecision, IngestionStatus } from '../types';
+import type { IngestionJob, IngestionReviewItem, IngestionReviewDecision, IngestionStatus } from '../types';
 
 export const useIngestion = (chatbotId: number | null) => {
   const [jobs, setJobs] = useState<IngestionJob[]>([]);

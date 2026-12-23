@@ -5,12 +5,11 @@ import React, { useState } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useAdminLogin } from '../hooks/useAdminLogin';
 import { Lock, AlertCircle, Loader2, Key, Eye, EyeOff } from 'lucide-react';
-import { clsx } from 'clsx';
 
 export const AdminLogin: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { adminLogin, isLoading, error, clearError } = useAdminLogin();
+  const { adminLogin, isLoading, error } = useAdminLogin();
 
   const [legacyKey, setLegacyKey] = useState('');
   const [showKey, setShowKey] = useState(false);

@@ -3,7 +3,7 @@
  */
 import { useState, useCallback } from 'react';
 import { api } from '../services/api';
-import type { Workspace, WorkspaceCreate, WorkspaceUpdate, WidgetKey, WidgetKeyCreate } from '../types';
+import type { Workspace, WorkspaceCreate, WorkspaceUpdate, WidgetKey } from '../types';
 
 export const useChatbots = (orgId: number | null) => {
   const [chatbots, setChatbots] = useState<Workspace[]>([]);

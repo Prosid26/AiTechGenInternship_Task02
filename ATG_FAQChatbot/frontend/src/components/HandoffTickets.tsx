@@ -5,8 +5,8 @@ import React, { useState, useEffect } from 'react';
 import { useHandoffs } from '../hooks/useHandoffs';
 import { useWorkspaces } from '../hooks/useWorkspaces';
 import {
-  TicketPlus, TicketX, UserPlus, MoreVertical, MessageSquare, AlertTriangle,
-  Clock, Loader2, Search, Filter, ChevronDown, Mail, Phone, User, Tag, CheckCircle
+  TicketPlus, TicketX, UserPlus, MessageSquare, AlertTriangle,
+  Clock, Loader2, Search, Mail, Phone, User, Tag, CheckCircle
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import type { HandoffTicket, HandoffStatus, HandoffPriority } from '../types';
@@ -19,7 +19,7 @@ export const HandoffTickets: React.FC<HandoffTicketsProps> = ({ chatbotId: propC
   const { currentWorkspace } = useWorkspaces();
   const chatbotId = propChatbotId ?? currentWorkspace?.id ?? null;
 
-  const { tickets, openTickets, isLoading, error, fetchTickets, updateTicket, assignTicket, resolveTicket, getTicket } = useHandoffs(chatbotId);
+  const { tickets, openTickets, isLoading, error, fetchTickets, updateTicket, assignTicket, resolveTicket } = useHandoffs(chatbotId);
 
   const [statusFilter, setStatusFilter] = useState<HandoffStatus | 'all'>('all');
   const [priorityFilter, setPriorityFilter] = useState<HandoffPriority | 'all'>('all');

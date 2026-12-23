@@ -23,14 +23,17 @@ engine_kwargs = {
     "pool_pre_ping": True,
 }
 
+# Use async-normalized URL (asyncpg driver for PostgreSQL)
+async_database_url = settings.database_url_async
+
 # SQLite doesn't support pool_size/max_overflow
-if settings.DATABASE_URL.startswith("sqlite"):
+if async_database_url.startswith("sqlite"):
     engine_kwargs["poolclass"] = NullPool
 else:
     engine_kwargs["pool_size"] = 10
     engine_kwargs["max_overflow"] = 20
 
-engine = create_async_engine(settings.DATABASE_URL, **engine_kwargs)
+engine = create_async_engine(async_database_url, **engine_kwargs)
 
 # Create async session factory
 async_session_factory = async_sessionmaker(

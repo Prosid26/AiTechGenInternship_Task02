@@ -6,12 +6,11 @@ import { useWebhooks } from '../hooks/useWebhooks';
 import { useWorkspaces } from '../hooks/useWorkspaces';
 import { useChatbots } from '../hooks/useChatbots';
 import {
-  Zap, Copy, Check, Loader2, Trash2, Plus, Shield, Eye, EyeOff,
-  ChevronDown, ChevronUp, AlertCircle, CheckCircle, XCircle,
+  Zap, Copy, Loader2, Trash2, Plus, Shield, CheckCircle, XCircle,
   Send, RotateCcw, Key as KeyIcon
 } from 'lucide-react';
 import { clsx } from 'clsx';
-import type { Webhook, WebhookCreate, WebhookUpdate, WebhookDelivery, AnalyticsEventType } from '../types';
+import type { Webhook, WebhookCreate, AnalyticsEventType } from '../types';
 
 interface WebhooksProps {
   orgId?: number;
@@ -51,8 +50,6 @@ export const Webhooks: React.FC<WebhooksProps> = ({ orgId: propOrgId }) => {
     retry_delay_seconds: 60,
   });
   const [editingWebhook, setEditingWebhook] = useState<Webhook | null>(null);
-  const [showSecret, setShowSecret] = useState<string | null>(null);
-  const [copiedSecret, setCopiedSecret] = useState<string | null>(null);
   const [testingWebhook, setTestingWebhook] = useState<number | null>(null);
   const [testResult, setTestResult] = useState<{ success: boolean; status_code?: number; response?: string; error?: string } | null>(null);
   const [showDeliveries, setShowDeliveries] = useState<number | null>(null);
@@ -163,8 +160,6 @@ export const Webhooks: React.FC<WebhooksProps> = ({ orgId: propOrgId }) => {
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    setCopiedSecret(text);
-    setTimeout(() => setCopiedSecret(null), 2000);
   };
 
   const getStatusBadge = (webhook: Webhook) => {

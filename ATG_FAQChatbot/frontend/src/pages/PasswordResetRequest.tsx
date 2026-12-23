@@ -2,14 +2,12 @@
  * Password Reset Request page.
  */
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { usePasswordReset } from '../hooks/usePasswordReset';
 import { Mail, AlertCircle, Loader2, CheckCircle } from 'lucide-react';
-import { clsx } from 'clsx';
 
 export const PasswordResetRequest: React.FC = () => {
-  const navigate = useNavigate();
-  const { requestReset, isLoading, error, success, resetToken, clearState } = usePasswordReset();
+  const { requestReset, isLoading, error, success, resetToken } = usePasswordReset();
   const [email, setEmail] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {

@@ -1,9 +1,9 @@
 /**
  * Hook for chat functionality.
  */
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { api } from '../services/api';
-import type { ChatSession, ChatMessage, ChatRequest, ChatResponse, Citation } from '../types';
+import type { ChatSession, ChatMessage } from '../types';
 
 export const useChat = (workspaceId: number | null) => {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
@@ -12,7 +12,6 @@ export const useChat = (workspaceId: number | null) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const abortControllerRef = useRef<AbortController | null>(null);
 
   const fetchHistory = useCallback(async () => {
     if (!workspaceId) return;

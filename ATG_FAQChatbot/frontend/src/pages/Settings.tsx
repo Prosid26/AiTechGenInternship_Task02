@@ -2,12 +2,11 @@
  * Settings page with tabs for different settings sections.
  */
 import React, { useState } from 'react';
-import { useParams, useNavigate, Outlet } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useWorkspaces } from '../hooks/useWorkspaces';
 import { Sidebar } from '../components/Sidebar';
 import { WidgetSettings } from '../components/WidgetSettings';
 import { ArrowLeft, Loader2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
 
 const settingsTabs = [
@@ -20,7 +19,7 @@ const settingsTabs = [
 export const Settings: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { currentWorkspace, fetchWorkspace, workspaces } = useWorkspaces();
+  const { currentWorkspace, fetchWorkspace } = useWorkspaces();
   const [activeTab, setActiveTab] = useState('general');
 
   React.useEffect(() => {
@@ -335,7 +334,7 @@ const WidgetPreview: React.FC<{ settings: any }> = ({ settings }) => {
 };
 
 // Members Settings Component (placeholder)
-const MembersSettings: React.FC<{ workspace: any }> = ({ workspace }) => {
+const MembersSettings: React.FC<{ workspace?: any }> = () => {
   return (
     <div className="max-w-2xl">
       <div className="card p-6">

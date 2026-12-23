@@ -6,10 +6,10 @@ import { useIngestion } from '../hooks/useIngestion';
 import { useWorkspaces } from '../hooks/useWorkspaces';
 import {
   Upload, FileText, Globe, Loader2, AlertTriangle, CheckCircle, XCircle,
-  ChevronDown, ChevronUp, Search, Filter, MoreHorizontal, Eye, Edit2
+  Search
 } from 'lucide-react';
 import { clsx } from 'clsx';
-import type { IngestionReviewItem, IngestionReviewDecision, IngestionSourceType } from '../types';
+import type { IngestionReviewItem, IngestionSourceType } from '../types';
 
 interface IngestionReviewProps {
   chatbotId?: number;
@@ -57,14 +57,6 @@ export const IngestionReview: React.FC<IngestionReviewProps> = ({ chatbotId: pro
     const matchesRisk = riskFilter === 'all' || item.risk_level === riskFilter;
     return matchesSearch && matchesStatus && matchesRisk;
   });
-
-  const handleSelectAll = () => {
-    if (selectedItems.length === filteredItems.length) {
-      setSelectedItems([]);
-    } else {
-      setSelectedItems(filteredItems.map(item => item.id));
-    }
-  };
 
   const handleSelectItem = (id: number) => {
     setSelectedItems(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);

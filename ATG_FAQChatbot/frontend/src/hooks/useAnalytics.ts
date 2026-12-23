@@ -3,12 +3,11 @@
  */
 import { useState, useCallback } from 'react';
 import { api } from '../services/api';
-import type { AnalyticsSummary, TimeSeriesPoint, AnalyticsEventType, TopUnansweredQuestion } from '../types';
+import type { AnalyticsSummary, TimeSeriesPoint, AnalyticsEventType } from '../types';
 
 export const useAnalytics = (orgId: number | null, chatbotId: number | null) => {
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [timeseries, setTimeseries] = useState<TimeSeriesPoint[]>([]);
-  const [topUnanswered, setTopUnanswered] = useState<TopUnansweredQuestion[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -83,7 +82,6 @@ export const useAnalytics = (orgId: number | null, chatbotId: number | null) => 
   return {
     summary,
     timeseries,
-    topUnanswered,
     metrics,
     isLoading,
     error,

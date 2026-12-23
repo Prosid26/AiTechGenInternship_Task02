@@ -3,7 +3,7 @@
  */
 import { useState, useCallback } from 'react';
 import { api } from '../services/api';
-import type { Webhook, WebhookCreate, WebhookUpdate, WebhookCreateResponse, WebhookDelivery, AnalyticsEventType } from '../types';
+import type { Webhook, WebhookCreate, WebhookUpdate, WebhookDelivery, AnalyticsEventType } from '../types';
 
 export const useWebhooks = (orgId: number | null) => {
   const [webhooks, setWebhooks] = useState<Webhook[]>([]);

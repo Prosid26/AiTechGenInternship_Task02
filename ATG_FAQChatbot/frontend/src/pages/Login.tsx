@@ -5,7 +5,6 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { Mail, Lock, AlertCircle, Loader2 } from 'lucide-react';
-import { clsx } from 'clsx';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();

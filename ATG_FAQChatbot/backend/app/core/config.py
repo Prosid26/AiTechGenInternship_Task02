@@ -197,6 +197,64 @@ class Settings(BaseSettings):
         """Get allowed extensions as list."""
         return [ext.strip() for ext in self.ALLOWED_EXTENSIONS.split(",")]
 
+    @property
+    def database_url_async(self) -> str:
+        """
+        Get database URL normalized for async engine (asyncpg driver).
+        Converts postgres:// or postgresql:// to postgresql+asyncpg://
+        """
+        url = self.DATABASE_URL
+        # Handle SQLite
+        if url.startswith("sqlite"):
+            # If already has aiosqlite, return as-is
+            if url.startswith("sqlite+aiosqlite://"):
+                return url
+            # If bare sqlite://, add aiosqlite driver
+            if url.startswith("sqlite://"):
+                return url.replace("sqlite://", "sqlite+aiosqlite://", 1)
+            return url
+        # Handle PostgreSQL
+        if url.startswith("postgres://"):
+            return url.replace("postgres://", "postgresql+asyncpg://", 1)
+        if url.startswith("postgresql://") and "+asyncpg" not in url and "+psycopg" not in url:
+            return url.replace("postgresql://", "postgresql+asyncpg://", 1)
+        # If already has asyncpg driver, return as-is
+        if url.startswith("postgresql+asyncpg://"):
+            return url
+        # If has psycopg driver, convert to asyncpg for async engine
+        if url.startswith("postgresql+psycopg://"):
+            return url.replace("postgresql+psycopg://", "postgresql+asyncpg://", 1)
+        return url
+
+    @property
+    def database_url_sync(self) -> str:
+        """
+        Get database URL normalized for sync engine (psycopg v3 driver).
+        Converts postgres:// or postgresql:// to postgresql+psycopg://
+        """
+        url = self.DATABASE_URL
+        # Handle SQLite
+        if url.startswith("sqlite"):
+            # If already bare sqlite://, return as-is
+            if url.startswith("sqlite://") and not url.startswith("sqlite+aiosqlite://"):
+                return url
+            # If has aiosqlite, convert to bare sqlite
+            if url.startswith("sqlite+aiosqlite://"):
+                return url.replace("sqlite+aiosqlite://", "sqlite://", 1)
+            return url
+        # Handle PostgreSQL
+        if url.startswith("postgres://"):
+            return url.replace("postgres://", "postgresql+psycopg://", 1)
+        if url.startswith("postgresql://") and "+psycopg" not in url and "+asyncpg" not in url:
+            return url.replace("postgresql://", "postgresql+psycopg://", 1)
+        # If already has psycopg driver, return as-is
+        if url.startswith("postgresql+psycopg://"):
+            return url
+        # If has asyncpg driver, convert to psycopg for sync engine
+        if url.startswith("postgresql+asyncpg://"):
+            return url.replace("postgresql+asyncpg://", "postgresql+psycopg://", 1)
+        return url
+
 
 @lru_cache
 def get_settings() -> Settings:

@@ -2,16 +2,14 @@
  * Password Reset Confirm page.
  */
 import React, { useState, useEffect } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { usePasswordReset } from '../hooks/usePasswordReset';
 import { Link } from 'react-router-dom';
 import { Lock, AlertCircle, Loader2, CheckCircle, Eye, EyeOff } from 'lucide-react';
-import { clsx } from 'clsx';
 
 export const PasswordResetConfirm: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
-  const { confirmReset, verifyToken, isLoading, error, success, clearState } = usePasswordReset();
+  const { confirmReset, verifyToken, isLoading, error, success } = usePasswordReset();
 
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');

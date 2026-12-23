@@ -4,12 +4,12 @@
 import React from 'react';
 import { useWorkspaces } from '../hooks/useWorkspaces';
 import { ChatInterface } from '../components/ChatInterface';
-import { LayoutDashboard, Bot, BookOpen, Settings, Users, Plus, TrendingUp } from 'lucide-react';
+import { LayoutDashboard, Bot, BookOpen, Settings, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
 
 export const Dashboard: React.FC = () => {
-  const { currentWorkspace, fetchWorkspaces } = useWorkspaces();
+  const { currentWorkspace } = useWorkspaces();
 
   const stats = [
     {

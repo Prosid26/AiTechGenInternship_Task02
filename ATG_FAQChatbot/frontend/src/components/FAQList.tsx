@@ -5,7 +5,6 @@ import React, { useState, useEffect } from 'react';
 import { useFAQs } from '../hooks/useFAQs';
 import { useWorkspaces } from '../hooks/useWorkspaces';
 import { Plus, Edit, Trash2, Search, Filter, ChevronDown, Tags, Hash, Loader2 } from 'lucide-react';
-import { clsx } from 'clsx';
 import type { FAQ, FAQCreate } from '../types';
 
 interface FAQListProps {

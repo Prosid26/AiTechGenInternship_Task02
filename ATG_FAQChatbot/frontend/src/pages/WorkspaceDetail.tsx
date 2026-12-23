@@ -4,14 +4,14 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useWorkspaces } from '../hooks/useWorkspaces';
-import { ArrowLeft, Edit, Trash2, Users, Key, Palette, Loader2, BookOpen, Bot } from 'lucide-react';
+import { ArrowLeft, Trash2, Users, Key, Palette, Loader2, BookOpen, Bot } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
 
 export const WorkspaceDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { currentWorkspace, fetchWorkspace, updateWorkspace, deleteWorkspace, workspaces } = useWorkspaces();
+  const { currentWorkspace, fetchWorkspace, deleteWorkspace } = useWorkspaces();
   const [isDeleting, setIsDeleting] = useState(false);
 
   React.useEffect(() => {

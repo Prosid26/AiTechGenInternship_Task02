@@ -1,11 +1,11 @@
 /**
  * Enhanced Test Chat Playground component with citations, confidence scores, and fallback indicators.
  */
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useChat } from '../hooks/useChat';
 import { useWorkspaces } from '../hooks/useWorkspaces';
-import { Send, Bot, User, Copy, Check, Loader2, Sparkles, AlertTriangle,
-  Shield, ExternalLink, BarChart2, Flag, MessageSquare } from 'lucide-react';
+import { Send, Bot, User, Copy, Sparkles, AlertTriangle,
+  Shield, BarChart2, Flag, MessageSquare } from 'lucide-react';
 import { clsx } from 'clsx';
 import type { ChatMessage, Citation } from '../types';
 
@@ -23,7 +23,6 @@ export const ChatPlayground: React.FC<ChatPlaygroundProps> = ({ workspaceId: pro
     error,
     sendMessage,
     currentSession,
-    fetchSession,
     clearCurrentSession,
   } = useChat(workspaceId);
 

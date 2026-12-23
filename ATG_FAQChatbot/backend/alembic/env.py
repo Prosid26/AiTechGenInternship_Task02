@@ -43,44 +43,17 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 
-def normalize_database_url(url: str) -> str:
-    """
-    Normalize database URL for SQLAlchemy 2.0 compatibility.
-    Converts postgres:// to postgresql+psycopg://
-    SQLite URLs are returned as-is.
-    """
-    if url.startswith("sqlite"):
-        return url
-    if url.startswith("postgres://"):
-        return url.replace("postgres://", "postgresql+psycopg://", 1)
-    elif url.startswith("postgresql://") and "+psycopg" not in url:
-        return url.replace("postgresql://", "postgresql+psycopg://", 1)
-    return url
-
-
-def get_database_url() -> str:
-    """Get database URL from settings with normalization."""
-    url = settings.DATABASE_URL
-    return normalize_database_url(url)
-
-
 def get_sync_database_url() -> str:
-    """Get synchronous database URL for migrations."""
-    url = get_database_url()
-    # Convert async SQLite URL to sync
-    if url.startswith("sqlite+aiosqlite://"):
-        return url.replace("sqlite+aiosqlite://", "sqlite://", 1)
-    # Convert async PostgreSQL URL to sync
-    if url.startswith("postgresql+psycopg://"):
-        return url.replace("postgresql+psycopg://", "postgresql+psycopg://", 1)
-    if url.startswith("postgresql+asyncpg://"):
-        return url.replace("postgresql+asyncpg://", "postgresql+psycopg://", 1)
-    return url
+    """
+    Get synchronous database URL for migrations from settings.
+    Uses the sync-normalized URL (psycopg v3 driver for PostgreSQL).
+    """
+    return settings.database_url_sync
 
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode."""
-    url = get_database_url()
+    url = get_sync_database_url()
     context.configure(
         url=url,
         target_metadata=target_metadata,

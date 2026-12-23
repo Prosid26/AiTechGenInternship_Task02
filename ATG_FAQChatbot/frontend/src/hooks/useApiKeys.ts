@@ -3,7 +3,7 @@
  */
 import { useState, useCallback } from 'react';
 import { api } from '../services/api';
-import type { APIKey, APIKeyCreate, APIKeyCreateResponse, APIKeyScope } from '../types';
+import type { APIKey, APIKeyCreate, APIKeyScope } from '../types';
 
 export const useApiKeys = (orgId: number | null) => {
   const [keys, setKeys] = useState<APIKey[]>([]);
