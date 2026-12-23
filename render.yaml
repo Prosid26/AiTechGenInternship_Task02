@@ -1,0 +1,66 @@
+# Render Blueprint for ATG_FAQChatbot (CiteFAQ)
+# Deploys: PostgreSQL database, FastAPI backend, React frontend
+# Usage: Push to GitHub, connect repo to Render, click "New Blueprint Instance"
+
+services:
+  # PostgreSQL Database (Managed) - Free tier
+  - type: pserv
+    name: citefaq-db
+    databaseName: citefaq
+    user: citefaq
+    plan: free
+    region: oregon
+
+  # FastAPI Backend API (Python Web Service) - Free tier
+  - type: web
+    name: citefaq-api
+    runtime: python
+    pythonVersion: "3.12.8"
+    plan: free
+    region: oregon
+    rootDir: ATG_FAQChatbot
+    buildCommand: |
+      cd widget && npm ci && npm run build
+      cd ../backend && pip install --no-cache-dir -r requirements.txt
+    startCommand: cd backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromService:
+          type: pserv
+          name: citefaq-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: WEBHOOK_ENCRYPTION_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: ENABLE_LEGACY_ADMIN_KEY
+        value: "false"
+      - key: ENABLE_DEV_RESET_PREVIEW
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: "none"
+      - key: CORS_ORIGINS
+        value: "https://citefaq-web.onrender.com"
+
+  # React Frontend (Static Site) - Free tier
+  - type: web
+    name: citefaq-web
+    runtime: node
+    nodeVersion: "20"
+    plan: free
+    region: oregon
+    rootDir: ATG_FAQChatbot/frontend
+    buildCommand: npm ci && npm run build
+    publishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: "https://citefaq-api.onrender.com"
