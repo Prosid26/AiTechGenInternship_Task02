@@ -1,52 +1,33 @@
-# Render Blueprint for ATG_FAQChatbot (CiteFAQ)
-# Deploys: PostgreSQL database, FastAPI backend, React frontend, Widget
-# Usage: Push to GitHub, connect repo to Render, click "New Blueprint Instance"
+databases:
+  - name: citefaq-db
+    databaseName: citefaq
+    user: citefaq
+    plan: free
+    region: oregon
 
 services:
-  # PostgreSQL Database (Managed)
-  - type: pserv
-    name: citefaq-db
-    env: docker
-    plan: starter
-    region: oregon
-    dockerfilePath: ./backend/Dockerfile.db
-    envVars:
-      - key: POSTGRES_USER
-        value: citefaq
-      - key: POSTGRES_PASSWORD
-        generateValue: true
-      - key: POSTGRES_DB
-        value: citefaq
-
-  # FastAPI Backend API (Web Service)
   - type: web
     name: citefaq-api
-    env: docker
-    plan: starter
+    runtime: python
+    plan: free
     region: oregon
-    rootDir: .
-    dockerfilePath: ./backend/Dockerfile
-    buildCommand: cd widget && npm ci && npm run build && cd ../backend && pip install --no-cache-dir -r requirements.txt
+    rootDir: ATG_FAQChatbot
+    buildCommand: |
+      cd widget && npm ci && npm run build
+      cd ../backend && pip install --no-cache-dir -r requirements.txt
     startCommand: cd backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
       - key: DATABASE_URL
-        fromService:
-          type: pserv
+        fromDatabase:
           name: citefaq-db
           property: connectionString
-      - key: SECRET_KEY
-        generateValue: true
       - key: SESSION_SECRET
         generateValue: true
       - key: WEBHOOK_ENCRYPTION_KEY
         generateValue: true
-      - key: ALGORITHM
-        value: HS256
-      - key: ACCESS_TOKEN_EXPIRE_MINUTES
-        value: "30"
-      - key: REFRESH_TOKEN_EXPIRE_DAYS
-        value: "30"
       - key: ENVIRONMENT
         value: production
       - key: ENABLE_LEGACY_ADMIN_KEY
@@ -56,84 +37,22 @@ services:
       - key: COOKIE_SECURE
         value: "true"
       - key: COOKIE_SAMESITE
-        value: "none"
-      - key: FRONTEND_URL
-        fromService:
-          type: web
-          name: citefaq-web
-          property: url
-      - key: WIDGET_ORIGIN
-        fromService:
-          type: web
-          name: citefaq-web
-          property: url
-      # LLM Provider (uncomment and configure one)
-      # - key: OPENAI_API_KEY
-      #   sync: false
-      # - key: OPENAI_MODEL
-      #   value: gpt-4o-mini
-      # - key: ANTHROPIC_API_KEY
-      #   sync: false
-      # - key: ANTHROPIC_MODEL
-      #   value: claude-3-haiku-20240307
-      # - key: AZURE_OPENAI_ENDPOINT
-      #   sync: false
-      # - key: AZURE_OPENAI_API_KEY
-      #   sync: false
-      # - key: AZURE_OPENAI_DEPLOYMENT
-      #   value: your-deployment-name
-      # - key: AZURE_OPENAI_API_VERSION
-      #   value: 2024-02-15-preview
-      # - key: CUSTOM_LLM_ENDPOINT
-      #   sync: false
-      # - key: CUSTOM_LLM_API_KEY
-      #   sync: false
-      # - key: CUSTOM_LLM_MODEL
-      #   value: custom
+        value: none
+      - key: CORS_ORIGINS
+        value: "https://citefaq-web.onrender.com"
 
-  # React Frontend (Static Site)
   - type: web
     name: citefaq-web
-    env: static
-    plan: free
-    region: oregon
-    rootDir: frontend
+    runtime: static
+    rootDir: ATG_FAQChatbot/frontend
     buildCommand: npm ci && npm run build
-    publishPath: dist
+    staticPublishPath: dist
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
     envVars:
-      - key: VITE_API_BASE_URL
-        fromService:
-          type: web
-          name: citefaq-api
-          property: url
-
-  # Widget Build (Static Site - serves widget.js)
-  - type: web
-    name: citefaq-widget
-    env: static
-    plan: free
-    region: oregon
-    rootDir: widget
-    buildCommand: npm ci && npm run build
-    publishPath: dist
-    headers:
-      - path: /citefaq-widget.js
-        name: Content-Type
-        value: application/javascript
-      - path: /citefaq-widget.js
-        name: Access-Control-Allow-Origin
-        value: "*"
-      - path: /citefaq-widget.js
-        name: Cache-Control
-        value: public, max-age=3600
-
-databases:
-  - name: citefaq-db
-    databaseName: citefaq
-    user: citefaq
-    plan: starter
-    region: oregon
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_URL
+        value: "https://citefaq-api.onrender.com"
